@@ -1,6 +1,34 @@
 {
  "books": [
   {
+   "id": "noel-au-piano",
+   "title": "Noël au piano",
+   "subtitle": "24 chants de Noël et 8 mélodies familières en deux niveaux",
+   "tag": "Édition commentée",
+   "lang": "fr",
+   "show": [
+    "fr"
+   ],
+   "cover": "https://piano.rc-digital.it/img/libri/noel-au-piano-3d.png",
+   "hardcover": "B0HT8CDFC5",
+   "paperback": "B0HT8GJ2X5",
+   "kindle": "B0H21R562C"
+  },
+  {
+   "id": "navidad-al-piano",
+   "title": "Navidad al piano",
+   "subtitle": "24 villancicos y 8 melodías conocidas en dos niveles",
+   "tag": "Edición comentada",
+   "lang": "es",
+   "show": [
+    "es"
+   ],
+   "cover": "https://piano.rc-digital.it/img/libri/navidad-al-piano-3d.png",
+   "hardcover": "B0HT88V2PL",
+   "paperback": "B0HT8BCVDM",
+   "kindle": "B0HP7RZT6Z"
+  },
+  {
    "id": "weihnachten-am-klavier",
    "title": "Weihnachten am Klavier",
    "subtitle": "24 Weihnachtslieder und 8 bekannte Melodien in zwei Stufen",
@@ -20,7 +48,25 @@
    "subtitle": "24 Christmas Carols and 8 Familiar Melodies in Two Levels",
    "tag": "Annotated",
    "lang": "en",
-   "show": null,
+   "show": [
+    "it",
+    "en",
+    "pt",
+    "ru",
+    "ja",
+    "zh",
+    "ko",
+    "tr",
+    "bn",
+    "sw",
+    "ur",
+    "hi",
+    "id",
+    "vi",
+    "ar",
+    "th",
+    "fil"
+   ],
    "cover": "https://piano.rc-digital.it/img/libri/christmas-at-the-piano-3d.png",
    "hardcover": "B0HSL55GWT",
    "paperback": "B0HSLHZRV7",
