@@ -217,6 +217,10 @@ main.wrap { padding-block: clamp(2rem, 4.6vw, 4rem) clamp(3rem, 6vw, 5.5rem); }
 .pbox-c img { border-radius: .32rem; }
 .pbox .kicker { margin-bottom: .38rem; }
 .pbox-or { display: inline-block; margin-top: .55rem; }
+.pbook .pbox-c { width: clamp(78px, 15vw, 128px); }
+.pbook .pb-title { margin: .2rem 0 0; font-weight: 600; }
+.pbook .ed-lang { margin: .1rem 0 0; }
+.pbook .vf-fmt { margin: .5rem 0 0; }
 .related-section { margin-top: clamp(2.4rem, 4vw, 3.5rem); }
 .related { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: .8rem; }
 .related a { padding: .75rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--white); color: var(--ink); font-weight: 700; text-decoration: none; }
