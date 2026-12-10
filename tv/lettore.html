@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pianomio player</title>
+<style>
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+#player, iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<div id="player"></div>
+<script>
+(function () {
+  "use strict";
+  var id = (new URLSearchParams(location.search).get("v") || "");
+  var ok = /^[A-Za-z0-9_-]{11}$/.test(id);
+  var player = null;
+  var FNS = { playVideo: 1, pauseVideo: 1, seekTo: 1, setPlaybackRate: 1 };
+  function tell(message) {
+    message.pl = 1;
+    // The app's page has no web address (file://): "*" is the only target that
+    // reaches it. Only the video's state and time travel this way.
+    if (window.parent !== window) window.parent.postMessage(message, "*");
+  }
+  if (!ok) { tell({ ev: "error", data: 2 }); return; }
+  window.addEventListener("message", function (event) {
+    if (event.source !== window.parent || !player) return;
+    var m = event.data;
+    if (!m || m.pl !== 1 || !FNS[m.fn]) return;
+    var args = Array.isArray(m.args) ? m.args.slice(0, 2) : [];
+    try { player[m.fn].apply(player, args); } catch (e) { /* not ready */ }
+  });
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player("player", {
+      videoId: id,
+      width: "100%",
+      height: "100%",
+      playerVars: { playsinline: 1, rel: 0, origin: location.origin },
+      events: {
+        onReady: function () {
+          var rates = [];
+          try { rates = player.getAvailablePlaybackRates() || []; } catch (e) { /* none */ }
+          tell({ ev: "ready", rates: rates });
+          setInterval(function () {
+            try { tell({ ev: "time", t: player.getCurrentTime(), s: player.getPlayerState(), r: player.getPlaybackRate() }); } catch (e) { /* gone */ }
+          }, 250);
+        },
+        onStateChange: function (e) { tell({ ev: "state", data: e.data }); },
+        onError: function (e) { tell({ ev: "error", data: e.data }); }
+      }
+    });
+  };
+  var s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  s.onerror = function () { tell({ ev: "error", data: -1 }); };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
